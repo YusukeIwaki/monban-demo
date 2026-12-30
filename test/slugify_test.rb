@@ -10,3 +10,9 @@ class SlugifyTest < Minitest::Test
     assert_equal "ruby", Slugify.call("  Ruby  ")
   end
 end
+
+class SlugifyUnderscoreTest < Minitest::Test
+  def test_underscores_become_hyphens
+    assert_equal "snake-case-title", Slugify.call("snake_case_title")
+  end
+end
